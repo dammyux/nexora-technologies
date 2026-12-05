@@ -1,9 +1,8 @@
 "use client";
 
 import React, { useRef } from "react";
-import Link from "next/link";
 import Image from "next/image";
-import { ArrowRight, Check, Sparkles } from "lucide-react";
+import { Box, Check, Sparkles } from "lucide-react";
 import {
   motion,
   useMotionTemplate,
@@ -20,9 +19,10 @@ import { cn } from "@/lib/utils";
 interface HeroLockerProps {
   division: Division;
   index: number;
+  onInspect: (division: Division) => void;
 }
 
-export function HeroLocker({ division, index }: HeroLockerProps) {
+export function HeroLocker({ division, index, onInspect }: HeroLockerProps) {
   const { theme, setTheme } = useNexoraTheme();
   const prefersReducedMotion = useReducedMotion();
   const cardRef = useRef<HTMLDivElement>(null);
@@ -95,12 +95,10 @@ export function HeroLocker({ division, index }: HeroLockerProps) {
             priority={index < 3}
             className="object-cover object-top transition-transform duration-500 ease-out group-hover:scale-108"
           />
-          {/* Cinematic vignette so HUD text remains high-contrast */}
           <div
             aria-hidden="true"
             className="absolute inset-0 bg-gradient-to-t from-black/95 via-black/45 to-black/65"
           />
-          {/* Subtle scanlines */}
           <div aria-hidden="true" className="bg-scanlines absolute inset-0 opacity-35" />
         </div>
 
@@ -170,13 +168,13 @@ export function HeroLocker({ division, index }: HeroLockerProps) {
             ) : (
               <>
                 <Sparkles className="h-3 w-3" aria-hidden="true" />
-                Preview
+                Theme
               </>
             )}
           </button>
         </div>
 
-        {/* Bottom HUD Info + Full-Locker Clickable Link */}
+        {/* Bottom HUD Info + Launch 3D Inspection Button */}
         <div
           className="relative z-10 mt-auto space-y-2.5 p-4"
           style={{ transform: prefersReducedMotion ? undefined : "translateZ(38px)" }}
@@ -190,18 +188,21 @@ export function HeroLocker({ division, index }: HeroLockerProps) {
             </p>
           </div>
 
-          <Link
-            href={`/divisions/${division.slug}`}
-            onClick={() => setTheme(division.id)}
+          <button
+            type="button"
+            onClick={() => {
+              setTheme(division.id);
+              onInspect(division);
+            }}
             className="inline-flex min-h-10 w-full items-center justify-between rounded-[var(--radius-md)] px-3.5 py-2 text-xs font-semibold text-white shadow-lg transition-all hover:brightness-110 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-focus)]"
             style={{ backgroundColor: division.theme.primaryHex }}
           >
-            <span>Activate {division.divisionName}</span>
-            <ArrowRight
-              className="h-4 w-4 transition-transform group-hover:translate-x-1"
+            <span>Inspect 3D Armor &amp; Deploy</span>
+            <Box
+              className="h-4 w-4 transition-transform group-hover:scale-110"
               aria-hidden="true"
             />
-          </Link>
+          </button>
         </div>
       </motion.article>
     </motion.div>

@@ -5,6 +5,7 @@ import { ThemeProvider } from "@/components/theme/ThemeProvider";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { PageTransition } from "@/components/motion/PageTransition";
+import { ThemedWebGLBackdropLoader } from "@/components/three/ThemedWebGLBackdropLoader";
 import { createMetadata } from "@/lib/seo";
 
 const orbitron = Orbitron({
@@ -33,13 +34,16 @@ export default function RootLayout({
       className={`${orbitron.variable} ${inter.variable} h-full antialiased`}
       suppressHydrationWarning
     >
-      <body className="flex min-h-full flex-col bg-[var(--color-background)] text-[var(--color-text-primary)]">
+      <body className="relative flex min-h-full flex-col bg-[var(--color-background)] text-[var(--color-text-primary)]">
         <ThemeProvider>
+          <ThemedWebGLBackdropLoader />
           <SiteHeader />
-          <main id="main-content" className="flex-1">
+          <main id="main-content" className="relative z-10 flex-1">
             <PageTransition>{children}</PageTransition>
           </main>
-          <SiteFooter />
+          <div className="relative z-10">
+            <SiteFooter />
+          </div>
         </ThemeProvider>
       </body>
     </html>
