@@ -1,0 +1,12 @@
+<svg width="1200" height="630" viewBox="0 0 1200 630" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="1200" height="630" fill="#07090F"/>
+  <rect x="36" y="36" width="1128" height="558" rx="24" fill="#0E1320" stroke="#22D3EE" stroke-opacity="0.35" stroke-width="2"/>
+  <circle cx="960" cy="140" r="220" fill="#22D3EE" fill-opacity="0.12"/>
+  <circle cx="240" cy="520" r="200" fill="#818CF8" fill-opacity="0.12"/>
+  <polygon points="140,145 180,168 180,214 140,237 100,214 100,168" stroke="#22D3EE" stroke-width="3" fill="#22D3EE" fill-opacity="0.1"/>
+  <path d="M124 210V172L156 210V172" stroke="#22D3EE" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="100" y="310" fill="#22D3EE" font-family="Arial, sans-serif" font-size="22" font-weight="700" letter-spacing="6">NEXORA TECHNOLOGIES</text>
+  <text x="100" y="382" fill="#F8FAFC" font-family="Arial, sans-serif" font-size="54" font-weight="700">Engineering ambitious</text>
+  <text x="100" y="446" fill="#F8FAFC" font-family="Arial, sans-serif" font-size="54" font-weight="700">digital experiences.</text>
+  <text x="100" y="510" fill="#A5B4CB" font-family="Arial, sans-serif" font-size="24">Choose Your Mission Team • 6 Specialist Divisions • Next.js + Tailwind CSS</text>
+</svg>
