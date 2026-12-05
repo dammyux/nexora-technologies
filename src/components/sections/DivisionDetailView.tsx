@@ -1,8 +1,10 @@
 "use client";
 
-import React, { useEffect } from "react";
+import React, { useEffect, useRef } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { ArrowLeft, ArrowRight, CheckCircle2, Layers, Sparkles } from "lucide-react";
+import { motion, useMotionValue, useReducedMotion, useSpring, useTransform } from "framer-motion";
 import type { Division } from "@/types";
 import { divisions } from "@/data/divisions";
 import { getCaseStudyBySlug } from "@/data/case-studies";
@@ -24,8 +26,29 @@ interface DivisionDetailViewProps {
 
 export function DivisionDetailView({ division }: DivisionDetailViewProps) {
   const { setTheme, resetTheme } = useNexoraTheme();
+  const prefersReducedMotion = useReducedMotion();
+  const showcaseRef = useRef<HTMLDivElement>(null);
   const featuredStudy = getCaseStudyBySlug(division.featuredCaseStudySlug);
   const otherDivisions = divisions.filter((item) => item.id !== division.id);
+
+  const mouseX = useMotionValue(0.5);
+  const mouseY = useMotionValue(0.5);
+  const smoothX = useSpring(mouseX, { stiffness: 220, damping: 24 });
+  const smoothY = useSpring(mouseY, { stiffness: 220, damping: 24 });
+  const rotateX = useTransform(smoothY, [0, 1], [8, -8]);
+  const rotateY = useTransform(smoothX, [0, 1], [-8, 8]);
+
+  function handlePointerMove(e: React.PointerEvent<HTMLDivElement>) {
+    if (prefersReducedMotion || !showcaseRef.current) return;
+    const rect = showcaseRef.current.getBoundingClientRect();
+    mouseX.set(Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width)));
+    mouseY.set(Math.max(0, Math.min(1, (e.clientY - rect.top) / rect.height)));
+  }
+
+  function handlePointerLeave() {
+    mouseX.set(0.5);
+    mouseY.set(0.5);
+  }
 
   useEffect(() => {
     setTheme(division.id);
@@ -88,38 +111,71 @@ export function DivisionDetailView({ division }: DivisionDetailViewProps) {
               </RevealText>
             </div>
 
-            <div className="lg:col-span-4">
-              <Card elevated className="relative overflow-hidden p-6">
-                <div className="flex items-center gap-4">
-                  <div className="flex h-16 w-16 items-center justify-center rounded-[var(--radius-md)] border border-[var(--color-border)] bg-[var(--color-background)] text-[var(--color-primary)]">
-                    <HeroEmblem divisionId={division.id} size={40} />
-                  </div>
-                  <div>
-                    <p className="font-display text-xs tracking-widest text-[var(--color-text-muted)] uppercase">
-                      Mission Brief
-                    </p>
-                    <p className="font-display text-base font-bold text-[var(--color-text-primary)]">
-                      Core Mandate
-                    </p>
-                  </div>
-                </div>
-                <p className="mt-4 text-sm leading-relaxed text-[var(--color-text-muted)]">
-                  {division.missionBrief}
-                </p>
-
-                <div className="mt-6 grid grid-cols-3 gap-2 border-t border-[var(--color-border)] pt-4">
-                  {division.metrics.map((metric) => (
-                    <div key={metric.label}>
-                      <p className="font-display text-lg font-bold text-[var(--color-primary)]">
-                        {metric.value}
-                      </p>
-                      <p className="text-[11px] leading-tight text-[var(--color-text-muted)]">
-                        {metric.label}
-                      </p>
+            <div
+              ref={showcaseRef}
+              onPointerMove={handlePointerMove}
+              onPointerLeave={handlePointerLeave}
+              style={{ perspective: 1100 }}
+              className="lg:col-span-4"
+            >
+              <motion.div
+                style={
+                  prefersReducedMotion
+                    ? undefined
+                    : {
+                        rotateX,
+                        rotateY,
+                        transformStyle: "preserve-3d",
+                      }
+                }
+              >
+                <Card elevated className="relative overflow-hidden p-0 shadow-[0_0_40px_var(--glow-primary)]">
+                  <div className="relative h-64 w-full overflow-hidden border-b border-[var(--color-border)] sm:h-72">
+                    <Image
+                      src={division.image}
+                      alt={division.imageAlt}
+                      fill
+                      priority
+                      sizes="(max-width: 1024px) 100vw, 33vw"
+                      className="object-cover object-top"
+                    />
+                    <div
+                      aria-hidden="true"
+                      className="absolute inset-0 bg-gradient-to-t from-[var(--color-surface-elevated)] via-transparent to-black/40"
+                    />
+                    <div className="absolute top-3 left-3 flex items-center gap-2 rounded-full border border-white/15 bg-black/65 px-3 py-1 backdrop-blur-md">
+                      <span className="text-[var(--color-primary)]">
+                        <HeroEmblem divisionId={division.id} size={18} />
+                      </span>
+                      <span className="font-display text-[10px] font-semibold tracking-widest text-white uppercase">
+                        {division.heroInspiration}
+                      </span>
                     </div>
-                  ))}
-                </div>
-              </Card>
+                  </div>
+
+                  <div className="p-6">
+                    <p className="font-display text-xs tracking-widest text-[var(--color-text-muted)] uppercase">
+                      Mission Brief // Core Mandate
+                    </p>
+                    <p className="mt-2 text-sm leading-relaxed text-[var(--color-text-muted)]">
+                      {division.missionBrief}
+                    </p>
+
+                    <div className="mt-5 grid grid-cols-3 gap-2 border-t border-[var(--color-border)] pt-4">
+                      {division.metrics.map((metric) => (
+                        <div key={metric.label}>
+                          <p className="font-display text-lg font-bold text-[var(--color-primary)]">
+                            {metric.value}
+                          </p>
+                          <p className="text-[11px] leading-tight text-[var(--color-text-muted)]">
+                            {metric.label}
+                          </p>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                </Card>
+              </motion.div>
             </div>
           </div>
         </div>

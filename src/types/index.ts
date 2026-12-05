@@ -38,6 +38,8 @@ export interface Division {
   };
   ctaLabel: string;
   featuredCaseStudySlug: string;
+  image: string;
+  imageAlt: string;
 }
 
 export interface ServiceItem {

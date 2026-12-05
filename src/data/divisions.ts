@@ -54,6 +54,8 @@ export const divisions: Division[] = [
     },
     ctaLabel: "Explore Product Engineering",
     featuredCaseStudySlug: "vanguard-cloud-console",
+    image: "/images/heroes/product-engineering.jpg",
+    imageAlt: "3D-rendered crimson and gold mechanized exo-suit armor in a holographic armory bay",
   },
   {
     id: "performance-engineering",
@@ -108,6 +110,8 @@ export const divisions: Division[] = [
     },
     ctaLabel: "Explore Performance Engineering",
     featuredCaseStudySlug: "kinetix-commerce-acceleration",
+    image: "/images/heroes/performance-engineering.jpg",
+    imageAlt: "3D-rendered emerald and obsidian gamma-infused armored titan in a containment bay",
   },
   {
     id: "digital-strategy",
@@ -162,6 +166,8 @@ export const divisions: Division[] = [
     },
     ctaLabel: "Explore Digital Strategy",
     featuredCaseStudySlug: "northstar-fintech-rebrand",
+    image: "/images/heroes/digital-strategy.svg",
+    imageAlt: "3D-shaded navy and crimson tactical super-soldier armor with circular energy shield",
   },
   {
     id: "experience-intelligence",
@@ -216,6 +222,8 @@ export const divisions: Division[] = [
     },
     ctaLabel: "Explore Experience Intelligence",
     featuredCaseStudySlug: "aegis-health-portal",
+    image: "/images/heroes/experience-intelligence.jpg",
+    imageAlt: "3D-rendered matte-black and crimson stealth espionage armor with glowing wrist gauntlets",
   },
   {
     id: "interface-design",
@@ -270,6 +278,8 @@ export const divisions: Division[] = [
     },
     ctaLabel: "Explore Interface Design",
     featuredCaseStudySlug: "pulse-studio-design-system",
+    image: "/images/heroes/interface-design.svg",
+    imageAlt: "3D-shaded crimson and electric-blue nano-web cybernetic armor with glowing eye lenses",
   },
   {
     id: "growth-intelligence",
@@ -324,6 +334,8 @@ export const divisions: Division[] = [
     },
     ctaLabel: "Explore Growth Intelligence",
     featuredCaseStudySlug: "strata-b2b-pipeline-engine",
+    image: "/images/heroes/growth-intelligence.jpg",
+    imageAlt: "3D-rendered deep-purple and obsidian tactical marksman armor with glowing energy bow",
   },
 ];
 

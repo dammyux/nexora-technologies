@@ -1,0 +1,43 @@
+<svg width="768" height="1024" viewBox="0 0 768 1024" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <radialGradient id="web-bg" cx="50%" cy="40%" r="60%">
+      <stop offset="0%" stop-color="#1E3A8A" stop-opacity="0.5"/>
+      <stop offset="50%" stop-color="#0B1120" stop-opacity="0.95"/>
+      <stop offset="100%" stop-color="#050811"/>
+    </radialGradient>
+    <linearGradient id="suit-red" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#EF4444"/>
+      <stop offset="55%" stop-color="#B91C1C"/>
+      <stop offset="100%" stop-color="#450A0A"/>
+    </linearGradient>
+    <linearGradient id="suit-blue" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#38BDF8"/>
+      <stop offset="50%" stop-color="#1D4ED8"/>
+      <stop offset="100%" stop-color="#0F172A"/>
+    </linearGradient>
+    <linearGradient id="lens-cyan" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#E0F2FE"/>
+      <stop offset="100%" stop-color="#38BDF8"/>
+    </linearGradient>
+  </defs>
+  <rect width="768" height="1024" fill="url(#web-bg)"/>
+  <!-- Cyber-Lab Hex Web Lattice -->
+  <g stroke="#38BDF8" stroke-opacity="0.18" stroke-width="1.5">
+    <circle cx="384" cy="440" r="140"/>
+    <circle cx="384" cy="440" r="240"/>
+    <circle cx="384" cy="440" r="340"/>
+    <path d="M384 40V840M40 440H728M120 176L648 704M648 176L120 704"/>
+  </g>
+  <!-- Nano-Tech Armor Torso -->
+  <path d="M185 450C205 355 275 315 384 315C493 315 563 355 583 450L548 770L384 850L220 770L185 450Z" fill="url(#suit-blue)" stroke="#38BDF8" stroke-width="2.5"/>
+  <!-- Crimson Chest Harness -->
+  <path d="M215 435C245 350 305 320 384 320C463 320 523 350 553 435L495 590L384 635L273 590L215 435Z" fill="url(#suit-red)" stroke="#FCA5A5" stroke-width="2"/>
+  <!-- Glowing Geometric Tech Crest -->
+  <polygon points="384,410 422,445 408,525 384,548 360,525 346,445" fill="#0F172A" stroke="#38BDF8" stroke-width="3"/>
+  <path d="M346 445L310 405M422 445L458 405M348 475L302 475M420 475L466 475M356 508L318 552M412 508L450 552" stroke="#38BDF8" stroke-width="3" stroke-linecap="round"/>
+  <!-- Nano-Tech Helmet -->
+  <path d="M312 228C312 162 344 132 384 132C424 132 456 162 456 228L442 315L384 348L326 315L312 228Z" fill="url(#suit-red)" stroke="#38BDF8" stroke-width="2.5"/>
+  <!-- Expressive Kinetic Eye Lenses -->
+  <path d="M326 218C346 214 366 228 372 254C352 260 332 248 326 218Z" fill="url(#lens-cyan)" stroke="#0F172A" stroke-width="5"/>
+  <path d="M442 218C422 214 402 228 396 254C416 260 436 248 442 218Z" fill="url(#lens-cyan)" stroke="#0F172A" stroke-width="5"/>
+</svg>

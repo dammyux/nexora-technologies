@@ -1,0 +1,54 @@
+<svg width="768" height="1024" viewBox="0 0 768 1024" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <radialGradient id="bg-glow" cx="50%" cy="42%" r="58%">
+      <stop offset="0%" stop-color="#1D4ED8" stop-opacity="0.45"/>
+      <stop offset="55%" stop-color="#0B1426" stop-opacity="0.95"/>
+      <stop offset="100%" stop-color="#050914"/>
+    </radialGradient>
+    <linearGradient id="armor-navy" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#3B82F6"/>
+      <stop offset="45%" stop-color="#1E3A8A"/>
+      <stop offset="100%" stop-color="#0F172A"/>
+    </linearGradient>
+    <linearGradient id="armor-crimson" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#991B1B"/>
+      <stop offset="50%" stop-color="#EF4444"/>
+      <stop offset="100%" stop-color="#7F1D1D"/>
+    </linearGradient>
+    <radialGradient id="shield-rim" cx="50%" cy="50%" r="50%">
+      <stop offset="70%" stop-color="#1E40AF" stop-opacity="0"/>
+      <stop offset="92%" stop-color="#60A5FA" stop-opacity="0.85"/>
+      <stop offset="100%" stop-color="#93C5FD" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="visor-glow" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#60A5FA"/>
+      <stop offset="50%" stop-color="#E0F2FE"/>
+      <stop offset="100%" stop-color="#60A5FA"/>
+    </linearGradient>
+  </defs>
+  <rect width="768" height="1024" fill="url(#bg-glow)"/>
+  <!-- Armory Bay Pillars -->
+  <path d="M60 0V1024M708 0V1024M140 80H628M140 944H628" stroke="#3B82F6" stroke-opacity="0.2" stroke-width="2"/>
+  <path d="M90 120L150 60H618L678 120V904L618 964H150L90 904V120Z" stroke="#60A5FA" stroke-opacity="0.25" stroke-width="2"/>
+  <!-- Holographic Shield Halo Behind Torso -->
+  <circle cx="384" cy="480" r="270" fill="url(#shield-rim)"/>
+  <circle cx="384" cy="480" r="240" stroke="#EF4444" stroke-width="18" stroke-opacity="0.85"/>
+  <circle cx="384" cy="480" r="200" stroke="#E2E8F0" stroke-width="14" stroke-opacity="0.85"/>
+  <circle cx="384" cy="480" r="160" stroke="#EF4444" stroke-width="16" stroke-opacity="0.85"/>
+  <circle cx="384" cy="480" r="120" fill="#1E3A8A" fill-opacity="0.92" stroke="#60A5FA" stroke-width="3"/>
+  <!-- Tactical Armor Shoulders & Chest -->
+  <path d="M170 460C195 360 270 320 384 320C498 320 573 360 598 460L565 760L384 840L203 760L170 460Z" fill="url(#armor-navy)" stroke="#60A5FA" stroke-width="3"/>
+  <!-- Shoulder Pauldrons -->
+  <path d="M135 450C140 365 205 320 275 335L245 475L145 495L135 450Z" fill="url(#armor-navy)" stroke="#93C5FD" stroke-width="2.5"/>
+  <path d="M633 450C628 365 563 320 493 335L523 475L623 495L633 450Z" fill="url(#armor-navy)" stroke="#93C5FD" stroke-width="2.5"/>
+  <!-- Crimson Tactical Stripes -->
+  <path d="M265 555H503L480 730L384 780L288 730L265 555Z" fill="url(#armor-crimson)" fill-opacity="0.9" stroke="#FCA5A5" stroke-width="1.5"/>
+  <path d="M310 555V745M384 555V780M458 555V745" stroke="#E2E8F0" stroke-width="10" stroke-opacity="0.85"/>
+  <!-- Chest Star Core -->
+  <polygon points="384,395 404,442 455,446 416,479 428,528 384,501 340,528 352,479 313,446 364,442" fill="#E2E8F0" stroke="#93C5FD" stroke-width="3"/>
+  <!-- Helmet / Tactical Cowl -->
+  <path d="M314 230C314 165 344 135 384 135C424 135 454 165 454 230L444 315L384 345L324 315L314 230Z" fill="url(#armor-navy)" stroke="#93C5FD" stroke-width="3"/>
+  <path d="M332 232L372 242L372 256L334 250Z" fill="url(#visor-glow)"/>
+  <path d="M436 232L396 242L396 256L434 250Z" fill="url(#visor-glow)"/>
+  <path d="M384 148L396 184L384 176L372 184Z" fill="#E2E8F0"/>
+</svg>
